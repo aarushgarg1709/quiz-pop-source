@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Work+Sans:wght@400;500;600;700&family=Azeret+Mono:wght@400;500;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family: 'Work Sans', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f7edd4;
+    color: #263247;
+}
+
+code, .font-mono {
+    font-family: 'Azeret Mono', ui-monospace, monospace;
+}
+
+.font-heading {
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+.font-body {
+    font-family: 'Work Sans', sans-serif;
+}
+
+::selection {
+    background: #ff7a59;
+    color: #fffaf0;
+}
+
+@layer base {
+    :root {
+        --background: 42 68% 90%;
+        --foreground: 220 29% 22%;
+        --card: 36 100% 97%;
+        --card-foreground: 220 29% 22%;
+        --popover: 36 100% 97%;
+        --popover-foreground: 220 29% 22%;
+        --primary: 14 100% 67%;
+        --primary-foreground: 36 100% 97%;
+        --secondary: 42 58% 84%;
+        --secondary-foreground: 220 29% 22%;
+        --muted: 42 58% 84%;
+        --muted-foreground: 220 22% 38%;
+        --accent: 14 100% 67%;
+        --accent-foreground: 36 100% 97%;
+        --destructive: 350 57% 55%;
+        --destructive-foreground: 36 100% 97%;
+        --border: 37 42% 84%;
+        --input: 37 42% 84%;
+        --ring: 14 100% 67%;
+        --radius: 1rem;
+    }
+}
+
+@layer base {
+    * { @apply border-border; }
+    body { @apply bg-background text-foreground; }
+}
+
+/* ----- Custom tactile utilities ----- */
+.tactile-card {
+    background: #fffaf0;
+    border: 2px solid #e8dcc4;
+    border-radius: 1.5rem;
+    box-shadow: 0 16px 0 -2px #e8dcc4, 0 20px 40px -12px rgba(38, 50, 71, 0.15);
+}
+
+.btn-primary {
+    background: #ff7a59;
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    border: 2px solid #ff5c33;
+    border-radius: 1rem;
+    box-shadow: 0 6px 0 #c9431f;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.btn-primary:hover { transform: translateY(2px); box-shadow: 0 4px 0 #c9431f; }
+.btn-primary:active { transform: translateY(6px); box-shadow: 0 0 0 #c9431f; }
+
+.btn-ghost {
+    background: #fffaf0;
+    color: #263247;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    border: 2px solid #e8dcc4;
+    border-radius: 1rem;
+    box-shadow: 0 4px 0 #d9c9a8;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.btn-ghost:hover { transform: translateY(2px); box-shadow: 0 2px 0 #d9c9a8; }
+.btn-ghost:active { transform: translateY(4px); box-shadow: 0 0 0 #d9c9a8; }
+
+.answer-btn {
+    background: #ffffff;
+    color: #263247;
+    font-family: 'Work Sans', sans-serif;
+    font-weight: 600;
+    border: 2px solid #e8dcc4;
+    border-radius: 1rem;
+    box-shadow: 0 4px 0 #e8dcc4;
+    transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease, background-color 120ms ease;
+}
+.answer-btn:hover:not(:disabled) {
+    border-color: #ff7a59;
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #ff7a59;
+}
+.answer-btn.correct {
+    background: #e6f7f0;
+    border-color: #1f9d73;
+    color: #1f9d73;
+    box-shadow: 0 4px 0 #1f9d73;
+}
+.answer-btn.incorrect {
+    background: #fce4ea;
+    border-color: #d04a66;
+    color: #d04a66;
+    box-shadow: 0 4px 0 #d04a66;
+}
+.answer-btn:disabled { cursor: not-allowed; }
+
+.label-mono {
+    font-family: 'Azeret Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.bg-grain {
+    background-image:
+        radial-gradient(circle at 20% 10%, rgba(255, 122, 89, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(31, 157, 115, 0.14), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(208, 74, 102, 0.08), transparent 55%);
+}
+
+.noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.12 0 0 0 0 0.08 0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+}
